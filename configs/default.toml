@@ -1,0 +1,8 @@
+[backtest]
+fee_bps = 5.0
+slippage_bps = 5.0
+initial_capital = 100000.0
+
+[strategy.moving_average]
+fast = 20
+slow = 50

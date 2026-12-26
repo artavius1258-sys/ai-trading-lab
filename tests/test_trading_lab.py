@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from trading_lab import PriceBar, load_prices, walk_forward_backtest
+from legacy_trading_lab import PriceBar, load_prices, walk_forward_backtest
 
 
 class TradingLabTests(unittest.TestCase):

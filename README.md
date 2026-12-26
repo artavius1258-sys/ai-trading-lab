@@ -12,13 +12,46 @@ A small, dependency-free Python project for experimenting with a walk-forward lo
 ## Run
 
 ```bash
-python trading_lab.py data/sample_prices.csv
+python legacy_trading_lab.py data/sample_prices.csv
 python -m unittest discover -s tests -v
 ```
 
 Input CSV must contain `date,close` columns. Dates must be ISO-8601 (`YYYY-MM-DD`), strictly increasing, and each close must be positive. The included sample is synthetic and for demonstrating the workflow only.
 
-Optional arguments:
+## Framework starter
+
+The repository now includes reusable modules for:
+
+- strict OHLCV CSV ingestion;
+- moving-average baseline strategies;
+- paper backtesting with fees and slippage;
+- performance and drawdown metrics;
+- consecutive walk-forward train/test ranges;
+- TOML-based default configuration.
+
+Use the starter package in Python:
+
+```python
+from trading_lab.data import load_ohlcv
+from trading_lab.strategy import MovingAverageCrossStrategy
+from trading_lab.backtest import PaperBacktester
+
+bars = load_ohlcv("data/sample_prices.csv")
+closes = [bar.close for bar in bars]
+positions = MovingAverageCrossStrategy(fast=20, slow=50).positions(closes)
+result = PaperBacktester().run(bars, positions)
+print(result)
+```
+
+Install the package and optional research dependencies:
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+pip install -e ".[research]"
+```
+
+The legacy CLI accepts optional arguments:
 
 ```bash
 python trading_lab.py data/sample_prices.csv --min-train 30 --threshold 0.55 --fee-bps 5
