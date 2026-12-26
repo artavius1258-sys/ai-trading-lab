@@ -18,6 +18,14 @@ python -m unittest discover -s tests -v
 
 The command above needs `date,close` columns; the package loader needs `date,open,high,low,close,volume`. The sample has all of them. Dates must be ISO-8601 (`YYYY-MM-DD`), strictly increasing, and each close must be positive. The included sample is synthetic and for demonstrating the workflow only.
 
+## Real market data
+
+```bash
+python market_signal.py SPY
+```
+
+Downloads daily prices from Tiingo (free API token needed), runs the comparison and prints the AI model's latest signal. It never places a trade.
+
 ## Compare strategies
 
 ```bash
