@@ -13,7 +13,7 @@ A small, dependency-free Python project for experimenting with a walk-forward lo
 
 ```bash
 python legacy_trading_lab.py data/sample_prices.csv
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -t . -v
 ```
 
 The command above needs `date,close` columns; the package loader needs `date,open,high,low,close,volume`. The sample has all of them. Dates must be ISO-8601 (`YYYY-MM-DD`), strictly increasing, and each close must be positive. The included sample is synthetic and for demonstrating the workflow only.
@@ -25,6 +25,14 @@ python market_signal.py SPY
 ```
 
 Downloads daily prices from Tiingo (free API token needed), runs the comparison and prints the AI model's latest signal. It never places a trade.
+
+## Paper trading
+
+```bash
+python paper_trade.py SPY
+```
+
+Run once a day after the close. It records the AI model's choice with pretend money and never sends an order. It stays out if a file named `STOP` exists, if the paper account drops 10% from its peak (delete `data/paper/SPY.csv` to reset), or if prices are over 7 days old.
 
 ## Compare strategies
 
