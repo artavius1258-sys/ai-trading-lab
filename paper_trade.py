@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from market_signal import download, latest_probability  # noqa: E402
 from trading_lab.backtest import PaperBacktester  # noqa: E402
 from trading_lab.data import Bar  # noqa: E402
+from trading_lab.sessions import require_fresh_date  # noqa: E402
 
 THRESHOLD = 0.55
 MAX_DRAWDOWN = 0.10
@@ -86,6 +87,12 @@ def main() -> int:
         return 2
     if len(rows) < 100:
         print(f"error: only {len(rows)} days of data; need at least 100")
+        return 2
+
+    try:
+        require_fresh_date(rows[-1]["date"], dt.datetime.now(dt.timezone.utc))
+    except ValueError as error:
+        print(f"error: {error}; paper journal unchanged")
         return 2
 
     bars = [Bar(**row) for row in rows]

@@ -32,11 +32,15 @@ Downloads daily prices from Tiingo (free API token needed), runs the comparison 
 python paper_trade.py SPY
 ```
 
-Run once a day after the close. It records the AI model's choice with pretend money and never sends an order. It stays out if a file named `STOP` exists, if the paper account drops 10% from its peak (delete `data/paper/SPY.csv` to reset), or if prices are over 7 days old.
+Run once a day after the close. It records the AI model's choice with pretend money and never sends an order. It stays out if a file named `STOP` exists or if the paper account drops 10% from its peak (delete `data/paper/SPY.csv` to reset). Both daily scripts reject prices that do not match the latest completed US equity session before changing the journal.
 
 ### Automatic daily run
 
 Add a repository secret named `TIINGO_API_TOKEN`. The **Daily paper trade** workflow then runs on weekdays (or on demand from the Actions tab) and saves the record in `data/paper/`.
+
+The workflow skips US market holidays and weekends, runs the offline tests, checks the latest price date, and publishes a step-by-step summary. A failed run emits a GitHub Actions error annotation. Enable Actions failure notifications in your GitHub notification settings to receive GitHub notifications.
+
+The calendar covers regularly scheduled US equity holidays. Exceptional exchange closures require a calendar update. Early closes are treated as complete at 4 p.m. New York time. Python needs the IANA time zone database; on Windows, install `tzdata` if it is unavailable.
 
 ## Compare strategies
 
