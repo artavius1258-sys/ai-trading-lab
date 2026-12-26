@@ -133,7 +133,11 @@ def simulate(bars, calendar, rules=None, strategy=None):
             close(bar.close, bar.time, "end of data")
         equity_curve.append({"time": bar.time.isoformat(), "equity": risk.equity,
                              "floor": risk.floor})
-        pending = None if position or risk.breached else strategy(bars, i)
+        # A signal generated during a blocked/closed interval must never be
+        # carried into the next tradable bar.
+        pending = (None if position or risk.breached or risk.daily_locked
+                   or not session or session != end_session or blocked or end_blocked
+                   else strategy(bars, i))
     wins = [t["net_pnl"] for t in trades if t["net_pnl"] > 0]
     losses = [t["net_pnl"] for t in trades if t["net_pnl"] < 0]
     peak, drawdown = rules.starting_balance, 0.0

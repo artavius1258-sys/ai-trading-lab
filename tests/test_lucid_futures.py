@@ -117,6 +117,10 @@ class FuturesModelTests(unittest.TestCase):
         result = evaluate(self.bars(), retrain_every=40)
         self.assertGreater(result["observations"], 0)
         self.assertTrue(0 <= result["brier"] <= 1)
+        self.assertEqual(result["long_calls"] + result["short_calls"], result["directional_calls"])
+        self.assertEqual(sum(b["count"] for b in result["calibration"]), result["observations"])
+        self.assertTrue(0 <= result["call_coverage"] <= 1)
+        self.assertTrue(0 <= result["last_move_baseline_accuracy"] <= 1)
 
 
 if __name__ == "__main__":

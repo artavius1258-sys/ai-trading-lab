@@ -72,6 +72,17 @@ Historical evaluation measures directional prediction and Brier score against
 a training-frequency baseline with periodic walk-forward retraining.
 It does not simulate fills or establish profitability.
 
+The report also includes long/short call counts, call coverage, a last-move
+baseline and score calibration buckets. The prediction metrics exclude flat
+next-bar outcomes. Directional accuracy covers only thresholded calls, while
+Brier scores cover all scored observations. Small buckets are unreliable.
+Negative Brier skill means the model scored worse than the training-frequency
+baseline. These metrics are descriptive and do not enable trading.
+
+The simulator discards signals from closed sessions and news-blocked intervals.
+It requires a valid session at both ends of the signal candle before carrying
+a signal to the next open.
+
 The optional context JSON contains an `account` snapshot and a `calendar`.
 The sample generator shows the schema. The account must be flat, its snapshot
 at most 90 seconds old, and its peak, session start, lock flags and realized

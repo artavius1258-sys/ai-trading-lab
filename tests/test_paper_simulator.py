@@ -44,6 +44,17 @@ class SimulatorTests(unittest.TestCase):
         result = simulate([self.bar(0), self.bar(1)], self.calendar, strategy=strategy)
         self.assertEqual(result["trade_count"], 0)
 
+    def test_no_signal_generated_during_blocked_or_closed_interval(self):
+        seen = []
+        def strategy(bars, i):
+            seen.append(i)
+            return {"side": 1, "stop": 5, "target": 10}
+        self.calendar["events"] = [{"time": "2025-01-07T14:02:00Z",
+                                    "currency": "USD", "impact": "high"}]
+        result = simulate([self.bar(0), self.bar(1)], self.calendar, strategy=strategy)
+        self.assertEqual(seen, [])
+        self.assertEqual(result["trade_count"], 0)
+
     def test_gap_while_open_is_rejected(self):
         strategy = lambda bars, i: {"side": 1, "stop": 5, "target": 10} if i == 0 else None
         with self.assertRaisesRegex(ValueError, "data gap"):
