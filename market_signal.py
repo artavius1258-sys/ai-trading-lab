@@ -22,6 +22,9 @@ from pathlib import Path
 
 from legacy_trading_lab import FEATURE_START, LogisticModel, features
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+from trading_lab.sessions import require_fresh_date  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent
 COLUMNS = ("open", "high", "low", "close", "volume")
 
@@ -74,6 +77,12 @@ def main() -> int:
         return 2
     if len(rows) < 100:
         print(f"error: only {len(rows)} days of data; need at least 100")
+        return 2
+
+    try:
+        require_fresh_date(rows[-1]["date"], dt.datetime.now(dt.timezone.utc))
+    except ValueError as error:
+        print(f"error: {error}")
         return 2
 
     path = ROOT / "data" / "market" / f"{ticker}.csv"
