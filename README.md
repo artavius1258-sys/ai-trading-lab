@@ -1,2 +1,33 @@
-# ai-trading-lab
-AI-assisted trading strategy research and paper-trading lab
+# AI Trading Lab
+
+A small, dependency-free Python project for experimenting with a walk-forward logistic-regression strategy on historical daily prices. It runs offline on a CSV and reports a long/flat paper backtest; it does not connect to a broker or place orders.
+
+> **Research software only.** This is not financial advice, a promise of returns, or a production trading system. Backtests can be misleading and omit important market effects. Use only data you have permission to use, and do not risk real money based on these results.
+
+## Requirements
+
+- Python 3.10+
+- No third-party packages
+
+## Run
+
+```bash
+python trading_lab.py data/sample_prices.csv
+python -m unittest discover -s tests -v
+```
+
+Input CSV must contain `date,close` columns. Dates must be ISO-8601 (`YYYY-MM-DD`), strictly increasing, and each close must be positive. The included sample is synthetic and for demonstrating the workflow only.
+
+Optional arguments:
+
+```bash
+python trading_lab.py data/sample_prices.csv --min-train 30 --threshold 0.55 --fee-bps 5
+```
+
+- `--min-train`: minimum number of labeled historical observations required before the model emits a position.
+- `--threshold`: probability cutoff for going long; otherwise the strategy stays flat.
+- `--fee-bps`: estimated transaction cost in basis points applied when exposure changes.
+
+## Method and limitations
+
+The model uses recent 1-, 5-, and 10-day returns plus 10-day realized volatility. At each close, it is refit only on examples whose next-day outcome is already observed; its prediction is applied to the following close-to-close return. The strategy is long-only (or flat), has no leverage, and charges the configured cost when its position changes. This simple baseline does not model intraday execution, market impact, taxes, liquidity, survivorship bias, or a risk-free rate. Results on the included synthetic data have no predictive meaning.
