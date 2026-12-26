@@ -1,6 +1,7 @@
 # LucidDaily futures research prototype
 
 For the offline multi-timeframe display, see [the paper dashboard guide](paper-dashboard.md).
+For Databento minute CSVs, see [the import guide](databento-import.md).
 
 This is a **paper-only** MNQ research layer. It reads CSV files and JSON snapshots.
 It has no TradeSea connection, order routing, live market feed or live account monitor.
