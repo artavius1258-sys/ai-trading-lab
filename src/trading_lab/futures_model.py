@@ -103,6 +103,13 @@ def signal(bars: list[Candle], end: int | None = None) -> dict:
     model.fit(samples)
     p = model.predict(x)
     side = "LONG" if p >= 0.60 else "SHORT" if p <= 0.40 else "NO_TRADE"
+    stop_points, target_points, atr = levels(bars, end)
+    return {"timestamp": bars[end].time.isoformat(), "side": side, "up_score": p,
+            "close": bars[end].close, "atr": atr, "stop_points": stop_points,
+            "target_points": target_points, "training_examples": len(samples)}
+
+
+def levels(bars: list[Candle], end: int):
     start = end - 14
     if not contiguous(bars, start - 1, end):
         raise ValueError("need 15 contiguous candles for volatility")
@@ -111,6 +118,4 @@ def signal(bars: list[Candle], end: int | None = None) -> dict:
                        abs(bars[i].low - bars[i - 1].close)) for i in range(start + 1, end + 1)]
     atr = sum(true_ranges) / len(true_ranges)
     stop_points = max(0.25, math.ceil(1.5 * atr / 0.25) * 0.25)
-    return {"timestamp": bars[end].time.isoformat(), "side": side, "up_score": p,
-            "close": bars[end].close, "atr": atr, "stop_points": stop_points,
-            "target_points": 2 * stop_points, "training_examples": len(samples)}
+    return stop_points, 2 * stop_points, atr

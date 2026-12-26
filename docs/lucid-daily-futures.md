@@ -24,12 +24,36 @@ are illustrative defaults in `LucidRules`, not verified broker charges.
 python make_futures_sample.py work/futures-demo
 python futures_preview.py work/futures-demo/synthetic_mnq.csv --at 2025-01-07T18:00:00Z --context work/futures-demo/synthetic_context.json
 python evaluate_futures.py work/futures-demo/synthetic_mnq.csv
+python simulate_futures.py work/futures-demo/synthetic_mnq.csv --calendar work/futures-demo/synthetic_context.json --profile sandbox --output work/futures-demo/report.json
 python -m unittest discover -s tests -t . -v
 ```
 
 The generated prices, calendar and account are fictional. The example does
 not represent a real market session or account. Use a different directory
 if sample files already exist.
+
+## Local sandbox simulation
+
+The default sandbox profile starts at a hypothetical $100,000. Set
+`--balance` to another simulated amount. `--profile lucid` instead uses the
+$50,000 LucidDaily assumptions. Neither profile accesses an actual account.
+The simulator records hypothetical next-bar-open fills, applies configurable
+round-trip fees and per-side slippage, and writes trades and an equity curve
+when `--output` is supplied. Output files must be new.
+
+The supplied calendar controls entry windows and news avoidance. Missing
+coverage blocks entries. Stops and targets are evaluated using candle highs
+and lows. If both could have filled, the stop is chosen. A favorable extreme
+can raise the trailing floor before an adverse extreme is checked. This
+conservative approximation cannot establish the actual intrabar order of
+events or reproduce exchange fills. Gaps while a position is open invalidate
+the simulation. The model uses closed bars and enters no earlier than the
+following bar's open.
+
+Use `--fee` for the round-trip fee per contract and `--slippage-ticks` for
+slippage on each side. Defaults are illustrative. The simulator uses the
+same internal loss and profit pauses, one-contract limit and trailing-floor
+buffer in both profiles. Sandbox limits are proposed research settings.
 
 ## Input format
 
@@ -59,13 +83,12 @@ completeness of a manually supplied snapshot.
 
 ## Scope and remaining work
 
-Preview eligibility describes a single hypothetical entry. The prototype
-does not manage open positions, simulate fills, track equity continuously,
-or enforce exits before news and session boundaries. A production-quality
-paper simulator needs event-by-event equity, actual commissions, realistic
-fills, position reconciliation, persistent breach state and a verified
-economic calendar. Validate on out-of-sample intraday data before any
-TradeSea integration. No automatic execution is implemented.
+The preview describes a single hypothetical entry. The local simulator
+approximates fills and equity using OHLC bars. It cannot verify calendar
+accuracy, real fees, broker positions or tick-by-tick drawdown. More realistic
+testing requires event-level data, position reconciliation and persistent
+breach state. Validate on out-of-sample intraday data before any TradeSea
+integration. No automatic execution is implemented.
 
 ## References
 
