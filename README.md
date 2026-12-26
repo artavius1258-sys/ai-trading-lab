@@ -18,6 +18,14 @@ python -m unittest discover -s tests -v
 
 The command above needs `date,close` columns; the package loader needs `date,open,high,low,close,volume`. The sample has all of them. Dates must be ISO-8601 (`YYYY-MM-DD`), strictly increasing, and each close must be positive. The included sample is synthetic and for demonstrating the workflow only.
 
+## Compare strategies
+
+```bash
+python compare.py
+```
+
+Shows buy-and-hold, the moving average and the AI model over the same days and costs (Python 3.11+). Settings are in `configs/default.toml`. A position still open on the last day is not charged an exit cost.
+
 ## Framework starter
 
 The repository now includes reusable modules for:
