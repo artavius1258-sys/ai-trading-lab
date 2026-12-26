@@ -1,6 +1,10 @@
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+# Lets the tests run without installing the package first.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from trading_lab.backtest import BacktestConfig, PaperBacktester
 from trading_lab.data import load_ohlcv

@@ -16,7 +16,15 @@ python legacy_trading_lab.py data/sample_prices.csv
 python -m unittest discover -s tests -v
 ```
 
-Input CSV must contain `date,close` columns. Dates must be ISO-8601 (`YYYY-MM-DD`), strictly increasing, and each close must be positive. The included sample is synthetic and for demonstrating the workflow only.
+The command above needs `date,close` columns; the package loader needs `date,open,high,low,close,volume`. The sample has all of them. Dates must be ISO-8601 (`YYYY-MM-DD`), strictly increasing, and each close must be positive. The included sample is synthetic and for demonstrating the workflow only.
+
+## Compare strategies
+
+```bash
+python compare.py
+```
+
+Shows buy-and-hold, the moving average and the AI model over the same days and costs (Python 3.11+). Settings are in `configs/default.toml`. A position still open on the last day is not charged an exit cost.
 
 ## Framework starter
 
@@ -29,7 +37,7 @@ The repository now includes reusable modules for:
 - consecutive walk-forward train/test ranges;
 - TOML-based default configuration.
 
-Use the starter package in Python:
+Install it first with `pip install -e .`, then use the starter package in Python:
 
 ```python
 from trading_lab.data import load_ohlcv
@@ -54,7 +62,7 @@ pip install -e ".[research]"
 The legacy CLI accepts optional arguments:
 
 ```bash
-python trading_lab.py data/sample_prices.csv --min-train 30 --threshold 0.55 --fee-bps 5
+python legacy_trading_lab.py data/sample_prices.csv --min-train 30 --threshold 0.55 --fee-bps 5
 ```
 
 - `--min-train`: minimum number of labeled historical observations required before the model emits a position.
