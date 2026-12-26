@@ -42,6 +42,32 @@ The workflow skips US market holidays and weekends, runs the offline tests, chec
 
 The calendar covers regularly scheduled US equity holidays. Exceptional exchange closures require a calendar update. Early closes are treated as complete at 4 p.m. New York time. Python needs the IANA time zone database; on Windows, install `tzdata` if it is unavailable.
 
+### Paper buy and sell signals
+
+The daily paper run compares the model's target with the previous recorded position. It reports **BUY** for a change from flat to long, **SELL** for a change from long to flat, **HOLD_LONG** when already long, or **HOLD_FLAT** when staying out. SELL closes a simulated long position and never opens a short.
+
+The Actions summary shows the signal, close, model score and reason. BUY and SELL also produce an Actions notice. The per-session history is saved in `data/signals/TICKER.csv`, and the target positions remain in `data/paper/TICKER.csv`. A same-session rerun replaces that session's signal. Stale data stops the run before recording. The STOP file and drawdown limit still override the model.
+
+Signals use daily closes and are research outputs for paper trading. A model score is not a guarantee of a price move. The workflow submits no orders. GitHub notices appear in the run; personal notifications depend on your GitHub notification settings.
+
+### Model evaluation and entry rules
+
+Run a reproducible offline evaluation with
+
+```bash
+python evaluate_model.py data/sample_prices.csv
+```
+
+The evaluator fits on the first 80% of closes, then scores the remaining chronological holdout with the frozen model. It reports Brier score against the training-period up-day frequency, net return, buy-and-hold return and maximum drawdown. Costs are 10 basis points per position change. The daily paper decision requires a lower holdout Brier score than the baseline and positive net holdout return before allowing a long position. The full-history model generates the latest score after the holdout check. Results are saved in `data/research/TICKER.json`.
+
+This is a fixed research gate, with at least 30 holdout observations. Repeatedly tuning against the same holdout can overfit it. The daily rolling check can change from one session to the next. The sample prices are synthetic. No evaluation establishes future profitability. The simulation omits liquidity, taxes, market impact and real execution delays.
+
+### Research behind the controls
+
+- The [SEC’s Knight Capital case](https://www.sec.gov/newsroom/press-releases/2013-222) describes deployment and risk-control failures. This project uses paper-only outputs, a STOP file and a drawdown limit.
+- [Bailey and coauthors’ backtest overfitting research](https://escholarship.org/uc/item/4w1110bb) describes the risks of selecting strategies on historical results. The chronological holdout and baseline comparison provide a limited check.
+- The [SEC’s AI disclosure cases](https://www.sec.gov/newsroom/press-releases/2024-36) highlight misleading claims about AI capabilities. This model is a small logistic regression with documented features and an uncalibrated score.
+
 ## Compare strategies
 
 ```bash

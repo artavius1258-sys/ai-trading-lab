@@ -24,6 +24,7 @@ from legacy_trading_lab import FEATURE_START, LogisticModel, features
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 from trading_lab.sessions import require_fresh_date  # noqa: E402
+from trading_lab.quality import validate_daily_rows  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 COLUMNS = ("open", "high", "low", "close", "volume")
@@ -81,6 +82,7 @@ def main() -> int:
 
     try:
         require_fresh_date(rows[-1]["date"], dt.datetime.now(dt.timezone.utc))
+        validate_daily_rows(rows)
     except ValueError as error:
         print(f"error: {error}")
         return 2

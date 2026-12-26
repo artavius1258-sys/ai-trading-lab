@@ -13,6 +13,8 @@ import argparse
 import csv
 import datetime as dt
 import getpass
+import json
+import math
 import os
 import sys
 import urllib.error
@@ -25,6 +27,9 @@ from market_signal import download, latest_probability  # noqa: E402
 from trading_lab.backtest import PaperBacktester  # noqa: E402
 from trading_lab.data import Bar  # noqa: E402
 from trading_lab.sessions import require_fresh_date  # noqa: E402
+from trading_lab.quality import validate_daily_rows  # noqa: E402
+from trading_lab.research import evaluate_holdout  # noqa: E402
+from trading_lab.signals import previous_position, record_signal, signal_action  # noqa: E402
 
 THRESHOLD = 0.55
 MAX_DRAWDOWN = 0.10
@@ -95,17 +100,44 @@ def main() -> int:
         print(f"error: {error}; paper journal unchanged")
         return 2
 
+    try:
+        validate_daily_rows(rows)
+        evaluation = evaluate_holdout([row["close"] for row in rows], THRESHOLD)
+    except (ValueError, TypeError) as error:
+        print(f"error: research validation failed: {error}; paper journal unchanged")
+        return 2
+
     bars = [Bar(**row) for row in rows]
     path = ROOT / "data" / "paper" / f"{ticker}.csv"
     journal = read_journal(path)
     last = bars[-1]
+    probability = latest_probability([bar.close for bar in bars])
+    if not math.isfinite(probability) or not 0 <= probability <= 1:
+        print("error: invalid model probability; paper journal unchanged")
+        return 2
+    previous = previous_position(journal, last.date)
     position, reason = decide(
-        latest_probability([bar.close for bar in bars]), performance(bars, journal),
+        probability, performance(bars, journal),
         last.date, dt.date.today(), (ROOT / "STOP").exists())
+    if position and not evaluation.entry_allowed:
+        position, reason = 0, "holdout entry gate did not pass"
+    action = signal_action(previous, position)
+    report = ROOT / "data" / "research" / f"{ticker}.json"
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(json.dumps({"date": last.date, **evaluation.as_dict()}, indent=2) + "\n",
+                      encoding="utf-8")
     journal[last.date] = position
     write_journal(path, journal)
+    record_signal(ROOT / "data" / "signals" / f"{ticker}.csv", date=last.date,
+                  action=action, previous=previous, position=position,
+                  probability=probability, close=last.close, reason=reason)
 
-    print(f"{ticker} at the {last.date} close: {'LONG' if position else 'STAY OUT'} ({reason})")
+    print(f"Paper signal: {action} {ticker} | {last.date} close {last.close:.2f}")
+    print(f"Reason: {reason} | Model score: {probability:.1%}")
+    print(f"Holdout: {evaluation.test_examples} days, Brier {evaluation.brier:.4f} "
+          f"vs baseline {evaluation.baseline_brier:.4f}, net {evaluation.net_return:+.2%}, "
+          f"buy-and-hold {evaluation.buy_hold_return:+.2%}")
+    print(f"Paper position: {'LONG' if position else 'FLAT'}. No order was submitted.")
     result = performance(bars, journal)
     if result:
         print(f"Paper result since {min(journal)}: {result.total_return:+.2%}, "
