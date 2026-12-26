@@ -79,6 +79,18 @@ Brier scores cover all scored observations. Small buckets are unreliable.
 Negative Brier skill means the model scored worse than the training-frequency
 baseline. These metrics are descriptive and do not enable trading.
 
+Compare the fixed logistic, 10/30 moving-average and flat strategies on the
+last 30% of covered sessions with the same simulated costs and risk rules.
+At least two sessions and 80 prior labeled examples are required.
+
+```bash
+python compare_futures.py authorized_mnq.csv --calendar verified_calendar.json --output work/comparison.json
+python compare_futures.py authorized_mnq.csv --calendar verified_calendar.json --slippage-ticks 2
+```
+
+The model may retrain on past observations during the holdout. Reserve a fresh
+period after any tuning. A short holdout or zero trades cannot establish an edge.
+
 The simulator discards signals from closed sessions and news-blocked intervals.
 It requires a valid session at both ends of the signal candle before carrying
 a signal to the next open.
