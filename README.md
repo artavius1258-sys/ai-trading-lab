@@ -34,6 +34,10 @@ python paper_trade.py SPY
 
 Run once a day after the close. It records the AI model's choice with pretend money and never sends an order. It stays out if a file named `STOP` exists, if the paper account drops 10% from its peak (delete `data/paper/SPY.csv` to reset), or if prices are over 7 days old.
 
+### Automatic daily run
+
+Add a repository secret named `TIINGO_API_TOKEN`. The **Daily paper trade** workflow then runs on weekdays (or on demand from the Actions tab) and saves the record in `data/paper/`.
+
 ## Compare strategies
 
 ```bash

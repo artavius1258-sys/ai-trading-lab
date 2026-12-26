@@ -1,0 +1,37 @@
+name: Daily paper trade
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 23 * * 1-5"   # weekdays, after the US market closes
+permissions:
+  contents: write              # to save the paper trading record
+concurrency: daily-paper-trade
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      TIINGO_API_TOKEN: ${{ secrets.TIINGO_API_TOKEN }}
+      TICKER: SPY
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check the token is set
+        run: |
+          if [ -z "$TIINGO_API_TOKEN" ]; then
+            echo "::error::Add a repository secret named TIINGO_API_TOKEN"
+            exit 1
+          fi
+      - name: Test strategies and record today's choice
+        run: |
+          set -o pipefail
+          python market_signal.py "$TICKER" | tee -a "$GITHUB_STEP_SUMMARY"
+          python paper_trade.py "$TICKER" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save the record
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "data/paper/$TICKER.csv"
+          git diff --cached --quiet || git commit -m "Record paper trade"
+          git push
