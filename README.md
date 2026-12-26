@@ -122,3 +122,7 @@ python legacy_trading_lab.py data/sample_prices.csv --min-train 30 --threshold 0
 ## Method and limitations
 
 The model uses recent 1-, 5-, and 10-day returns plus 10-day realized volatility. At each close, it is refit only on examples whose next-day outcome is already observed; its prediction is applied to the following close-to-close return. The strategy is long-only (or flat), has no leverage, and charges the configured cost when its position changes. This simple baseline does not model intraday execution, market impact, taxes, liquidity, survivorship bias, or a risk-free rate. Results on the included synthetic data have no predictive meaning.
+
+## LucidDaily futures prototype
+
+See [the paper-only MNQ research guide](docs/lucid-daily-futures.md) for risk assumptions, sample commands and limitations.
