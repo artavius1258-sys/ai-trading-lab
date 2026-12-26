@@ -25,6 +25,7 @@ from market_signal import download, latest_probability  # noqa: E402
 from trading_lab.backtest import PaperBacktester  # noqa: E402
 from trading_lab.data import Bar  # noqa: E402
 from trading_lab.sessions import require_fresh_date  # noqa: E402
+from trading_lab.signals import previous_position, record_signal, signal_action  # noqa: E402
 
 THRESHOLD = 0.55
 MAX_DRAWDOWN = 0.10
@@ -99,13 +100,21 @@ def main() -> int:
     path = ROOT / "data" / "paper" / f"{ticker}.csv"
     journal = read_journal(path)
     last = bars[-1]
+    probability = latest_probability([bar.close for bar in bars])
+    previous = previous_position(journal, last.date)
     position, reason = decide(
-        latest_probability([bar.close for bar in bars]), performance(bars, journal),
+        probability, performance(bars, journal),
         last.date, dt.date.today(), (ROOT / "STOP").exists())
+    action = signal_action(previous, position)
     journal[last.date] = position
     write_journal(path, journal)
+    record_signal(ROOT / "data" / "signals" / f"{ticker}.csv", date=last.date,
+                  action=action, previous=previous, position=position,
+                  probability=probability, close=last.close, reason=reason)
 
-    print(f"{ticker} at the {last.date} close: {'LONG' if position else 'STAY OUT'} ({reason})")
+    print(f"Paper signal: {action} {ticker} | {last.date} close {last.close:.2f}")
+    print(f"Reason: {reason} | Model score: {probability:.1%}")
+    print(f"Paper position: {'LONG' if position else 'FLAT'}. No order was submitted.")
     result = performance(bars, journal)
     if result:
         print(f"Paper result since {min(journal)}: {result.total_return:+.2%}, "

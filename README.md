@@ -42,6 +42,14 @@ The workflow skips US market holidays and weekends, runs the offline tests, chec
 
 The calendar covers regularly scheduled US equity holidays. Exceptional exchange closures require a calendar update. Early closes are treated as complete at 4 p.m. New York time. Python needs the IANA time zone database; on Windows, install `tzdata` if it is unavailable.
 
+### Paper buy and sell signals
+
+The daily paper run compares the model's target with the previous recorded position. It reports **BUY** for a change from flat to long, **SELL** for a change from long to flat, **HOLD_LONG** when already long, or **HOLD_FLAT** when staying out. SELL closes a simulated long position and never opens a short.
+
+The Actions summary shows the signal, close, model score and reason. BUY and SELL also produce an Actions notice. The per-session history is saved in `data/signals/TICKER.csv`, and the target positions remain in `data/paper/TICKER.csv`. A same-session rerun replaces that session's signal. Stale data stops the run before recording. The STOP file and drawdown limit still override the model.
+
+Signals use daily closes and are research outputs for paper trading. A model score is not a guarantee of a price move. The workflow submits no orders. GitHub notices appear in the run; personal notifications depend on your GitHub notification settings.
+
 ## Compare strategies
 
 ```bash
