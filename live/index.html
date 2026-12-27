@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MNQ Signal Feed</title>
+<link rel="stylesheet" href="/live.css">
+<script defer src="/live.js"></script>
+</head>
+<body>
+<main>
+<header><div><small>MNQ PAPER TERMINAL</small><h1>Signal feed</h1></div><span id="status" class="badge">CONNECTING</span></header>
+<section class="hero" aria-live="polite">
+  <small>PAPER MODEL SIGNAL</small><strong id="signal">WAIT</strong>
+  <p id="reason">Waiting for completed bars.</p>
+  <p class="muted" id="stamp">No bar received</p>
+</section>
+<section class="stats">
+  <article><small>LAST CLOSE</small><b id="price">—</b></article>
+  <article><small>MODEL SCORE</small><b id="score">—</b></article>
+  <article><small>PAPER POSITION</small><b id="position">Flat</b></article>
+  <article><small>REALIZED P/L</small><b id="pnl">0 pts</b></article>
+</section>
+<section class="panel"><h2>Recent closes</h2><canvas id="chart" aria-label="Recent close prices"></canvas></section>
+<section class="panel">
+  <div class="controls"><h2>Signal history</h2><div>
+    <button id="play" hidden>Start replay</button><button id="pause" hidden>Pause</button>
+    <button id="reset" hidden>Reset replay</button><button id="stop">Stop &amp; flatten paper</button>
+  </div></div>
+  <table><thead><tr><th>Bar time</th><th>Signal</th><th>Close</th></tr></thead><tbody id="rows"></tbody></table>
+  <p id="empty" class="muted">No actionable paper signals yet.</p>
+</section>
+<footer>Paper signals only. Scores are uncalibrated. No broker orders are sent. External input freshness does not verify its source.</footer>
+</main>
+</body>
+</html>
