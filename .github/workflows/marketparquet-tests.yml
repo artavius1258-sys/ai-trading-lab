@@ -1,0 +1,22 @@
+name: Historical importer tests
+on:
+  pull_request:
+    paths:
+      - 'marketparquet_import.py'
+      - 'tests/test_marketparquet_import.py'
+      - '.github/workflows/marketparquet-tests.yml'
+  push:
+    paths:
+      - 'marketparquet_import.py'
+      - 'tests/test_marketparquet_import.py'
+      - '.github/workflows/marketparquet-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyarrow tzdata
+      - run: python -m unittest discover -s tests -p test_marketparquet_import.py -v

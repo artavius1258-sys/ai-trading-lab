@@ -1,5 +1,17 @@
 # AI Trading Lab
 
+## Free historical MNQ replay with MarketParquet
+
+MarketParquet offers a free intraday sample and end-of-day data without a credit card. This is historical data, not a live feed. The free intraday sample covers one week. See https://marketparquet.com/pricing and https://marketparquet.com/license.
+
+```bash
+python -m pip install pyarrow tzdata
+python marketparquet_import.py
+```
+
+The importer attempts the public sample download and writes a new `mnq-marketparquet.csv` locally. If the download is denied, download the sample through the provider's website and run `python marketparquet_import.py --input path/to/intraday_sample.zip`. Specify a different `--output` path if the file already exists. Open the dashboard and select Import CSV. Keep downloaded files and generated CSVs private. The series is continuous and ratio-adjusted at rolls.
+
+
 ## Streaming paper runner
 
 The local runner accepts one completed OHLC bar per line as JSON. It emits JSON lines containing paper fills, model state and a final stopped event. It never sends orders to a broker.
