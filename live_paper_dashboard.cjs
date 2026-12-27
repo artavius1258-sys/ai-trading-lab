@@ -47,6 +47,7 @@ function start(opts){
     catch(e){fail(e.message);}
   }
   function control(action){
+    if(action==='shutdown'){running=false;monitor.stop('Display closed');setTimeout(close,100);return;}
     if(action==='stop'){running=false;monitor.stop();return;}
     if(!replay)throw Error('Replay controls are unavailable for external input');
     if(action==='pause'){running=false;return;}
