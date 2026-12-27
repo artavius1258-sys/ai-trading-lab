@@ -95,6 +95,14 @@ The initial data is synthetic. Select **Import CSV** for a local replay with col
 
 Prices and results are expressed in index points. The cost setting is points per side. Stops are evaluated at bar closes, so losses can exceed the configured limit. The simulator is long/flat only and does not submit broker orders. It has no live market feed, TradeSea API, or Rithmic connection. A supported, authorized market-data and paper-order integration would be needed for live paper execution.
 
+### Windows desktop icon
+
+```bash
+powershell -ExecutionPolicy Bypass -File .\install_desktop_icon.ps1
+```
+
+Run it from the project folder. Keep the folder where it is, or run the command again after moving it.
+
 ### Test the dashboard
 
 ```bash
