@@ -1,0 +1,32 @@
+name: Historical replay tests
+on:
+  pull_request:
+    paths:
+      - 'firstrate_sample.py'
+      - 'evaluate_replay.cjs'
+      - 'tests/test_firstrate_sample.py'
+      - 'tests/evaluate_replay.test.cjs'
+      - 'dashboard/engine.js'
+      - '.github/workflows/firstrate-replay-tests.yml'
+  push:
+    paths:
+      - 'firstrate_sample.py'
+      - 'evaluate_replay.cjs'
+      - 'tests/test_firstrate_sample.py'
+      - 'tests/evaluate_replay.test.cjs'
+      - 'dashboard/engine.js'
+      - '.github/workflows/firstrate-replay-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install tzdata
+      - run: python -m unittest discover -s tests -p test_firstrate_sample.py -v
+      - run: node --test tests/evaluate_replay.test.cjs

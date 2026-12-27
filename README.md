@@ -1,5 +1,19 @@
 # AI Trading Lab
 
+## FirstRate Data historical MNQ replay
+
+FirstRate Data offers a publicly downloadable MNQ sample. It is historical, with no live quote or order connection. The continuous series is unadjusted and may jump at contract rolls. See the [sample page](https://firstratedata.com/i/futures/MNQ) and [license](https://firstratedata.com/about/license). Keep raw data and converted CSVs private.
+
+```bash
+python firstrate_sample.py --output mnq-firstrate-historical.csv
+node evaluate_replay.cjs mnq-firstrate-historical.csv
+```
+
+On Windows, install the `tzdata` Python package if the Eastern time zone is unavailable. The importer converts bar-open timestamps from Eastern to UTC. To use a downloaded ZIP, pass `--input path/to/frd_sample_futures_MNQ.zip`. The output must be a new file.
+
+The evaluator warms up on the first 70% of bars and then runs the fixed paper strategy forward on the remainder. It reports the number of holdout bars actually processed and stops on risk limits. Costs are estimated in points per side. Bar-close stops can exceed their limits during gaps. A short holdout does not establish profitability.
+
+
 ## TradingAgents research notes
 
 The dashboard can display a local Markdown report exported by TradingAgents. In TradingAgents, use `/export md` to save a report. In the dashboard, open **TradingAgents research notes** and select **Import research report**.
