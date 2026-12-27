@@ -45,4 +45,5 @@ async function control(action){
   }catch(e){$('reason').textContent='Control failed · '+e.message;}
 }
 for(const action of ['play','pause','reset','stop'])$(action).addEventListener('click',()=>control(action));
+$('exit').addEventListener('click',()=>control('shutdown'));
 window.addEventListener('resize',()=>{if(latest)draw(latest.bars);});
