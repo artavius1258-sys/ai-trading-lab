@@ -93,7 +93,7 @@
   }
   class PaperAccount{
     constructor(cost){this.cost=cost;this.entry=null;this.realized=0;this.peak=0;this.drawdown=0;this.trades=[];this.events=[];}
-    equity(bar){return this.realized+(this.entry?bar.close-this.entry.price-this.cost:0);}
+    equity(bar){return this.realized+(this.entry?bar.close-this.entry.price-2*this.cost:0);}
     fill(target,bar,reason){
       if(target===1&&!this.entry){
         this.entry={time:bar.time,price:bar.close};this.events.push({time:bar.time,action:'BUY',price:bar.close,reason});
@@ -164,10 +164,12 @@
       }else this.reason='Model warm-up';
       return true;
     }
-    snapshot(){
+    snapshot({historyLimit=Infinity}={}){
+      const equity=Number.isInteger(historyLimit)&&historyLimit>=0
+        ? (historyLimit===0?[]:this.equity.slice(-historyLimit)) : this.equity.slice();
       return {index:this.index,bar:this.bars[this.index]||null,score:this.score,gate:this.gate(),
         position:this.account.entry?1:0,entry:this.account.entry,realized:this.account.realized,
-        drawdown:this.account.drawdown,equity:this.equity.slice(),trades:this.account.trades.slice(),
+        drawdown:this.account.drawdown,equity,trades:this.account.trades.slice(),
         events:this.account.events.slice(),stopped:this.stopped,reason:this.reason,
         ended:this.index>=this.bars.length-1};
     }

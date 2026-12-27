@@ -107,7 +107,7 @@
     }
   }
   function render(){
-    const s=bot.snapshot(),seen=bars.slice(0,s.index+1),b=s.bar;
+    const s=bot.snapshot({historyLimit:1200}),seen=bars.slice(Math.max(0,s.index+1-1800),s.index+1),b=s.bar;
     $('mode').textContent='PAPER · '+state.toUpperCase();
     $('source').textContent=source;
     $('price').textContent=b?num(b.close):'—';
@@ -162,7 +162,7 @@
   $('frames').addEventListener('click',e=>{
     const btn=e.target.closest('[data-frame]');if(!btn)return;
     frame=Number(btn.dataset.frame);for(const b of $('frames').querySelectorAll('button'))b.classList.toggle('selected',b===btn);
-    chartBars=E.aggregate(bars.slice(0,bot.index+1),frame);hover=-1;drawPrice();
+    chartBars=E.aggregate(bars.slice(Math.max(0,bot.index+1-1800),bot.index+1),frame);hover=-1;drawPrice();
   });
   $('priceChart').addEventListener('pointermove',e=>{
     const r=e.currentTarget.getBoundingClientRect(),n=Math.min(75,chartBars.length),right=r.width-63;
@@ -181,6 +181,6 @@
     const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),a=el('a');a.href=url;a.download='mnq-paper-fills.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
   let resizeTimer;
-  window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{drawPrice();lineChart($('equityChart'),bot.snapshot().equity,'#2ed8ed');bias(bars.slice(0,bot.index+1));},120);});
+  window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{drawPrice();lineChart($('equityChart'),bot.snapshot({historyLimit:1200}).equity,'#2ed8ed');bias(bars.slice(Math.max(0,bot.index+1-1800),bot.index+1));},120);});
   reset();message('Synthetic replay loaded. Start the bot to advance. No live feed connected.');
 })();
