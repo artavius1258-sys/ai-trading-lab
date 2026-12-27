@@ -3,11 +3,16 @@ import unittest
 from datetime import datetime, timezone
 from zipfile import ZipFile
 
-import pyarrow as pa
-import pyarrow.parquet as pq
-from marketparquet_import import mnq_rows, utc_time
+try:
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+except ModuleNotFoundError:
+    pa = pq = None
+else:
+    from marketparquet_import import mnq_rows, utc_time
 
 
+@unittest.skipIf(pa is None, 'Optional pyarrow dependency not installed')
 class ImportTests(unittest.TestCase):
     def test_zip_filters_and_converts_eastern(self):
         table = pa.table({
