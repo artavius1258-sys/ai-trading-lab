@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MNQ Command Center</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header class="header">
+  <div class="brand"><span class="mark">M</span><div><div class="eyebrow">RESEARCH TERMINAL</div><h1>MNQ Command Center</h1></div></div>
+  <div class="header-actions"><span class="badge" id="mode">PAPER · REPLAY</span><a class="button" href="https://app.tradesea.ai/login" target="_blank" rel="noopener noreferrer">TradeSea ↗</a></div>
+</header>
+<section class="toolbar" aria-label="Bot controls">
+  <div class="controls"><button class="primary" id="start">▶ Start bot</button><button id="pause">Pause</button><button class="danger" id="stop">Stop &amp; flatten</button><button id="reset">Reset</button></div>
+  <div class="controls"><label class="button" for="file">Import CSV</label><input id="file" type="file" accept=".csv,text/csv" hidden>
+  <label class="speed">Speed <select id="speed"><option value="1">1×</option><option value="5">5×</option><option value="20" selected>20×</option><option value="100">100×</option></select></label></div>
+</section>
+<p class="notice" id="notice" role="status">Synthetic replay loaded. No live data or broker connection.</p>
+<section class="summary">
+  <article class="panel quote"><div class="label"><i class="dot cyan"></i> MNQ · LAST CLOSE</div><strong class="big" id="price">—</strong><span id="change" class="muted">—</span><div class="subline"><span>Source</span><b id="source">Synthetic</b></div></article>
+  <article class="panel signal"><div class="label"><i class="dot purple"></i> MODEL SIGNAL</div><div class="signal-body"><div class="signal-ring" id="signal">WAIT</div><div><b id="signalText">Warm-up</b><p class="muted" id="signalDetail">Paper model</p></div></div></article>
+  <article class="panel score"><div class="label"><i class="dot cyan"></i> MODEL SCORE</div><strong class="big cyan-text" id="score">—</strong><div class="track"><span id="scoreBar"></span></div><div class="subline"><span>Validation gate</span><b id="gate">Waiting</b></div></article>
+</section>
+<section class="workspace">
+  <article class="panel chart-panel">
+    <div class="panel-head"><div><div class="label"><i class="dot cyan"></i> PRICE CHART</div><h2>MNQ <span class="muted">/ paper</span></h2></div>
+    <div class="frames" id="frames" aria-label="Chart timeframe"><button data-frame="1" class="selected">1m</button><button data-frame="5">5m</button><button data-frame="15">15m</button><button data-frame="60">1h</button></div></div>
+    <div class="ohlc" id="ohlc">—</div><canvas id="priceChart" class="price-chart" aria-label="Candlestick price chart"></canvas>
+    <div class="legend"><span><i class="dot cyan"></i> Up candle</span><span><i class="dot red"></i> Down candle</span><span><i class="dot purple"></i> 8 / 21 bar averages</span></div>
+  </article>
+  <article class="panel reasoning"><div class="label"><i class="dot purple"></i> MODEL REASONING</div><h2>Signal breakdown</h2>
+    <div id="reasons" class="reason-list"></div>
+    <div class="footnote">Logistic regression on observed returns and volatility. Score is uncalibrated.</div>
+  </article>
+  <article class="panel distribution"><div class="label"><i class="dot amber"></i> PRICE DISTRIBUTION</div><h2>Recent closes</h2>
+    <div id="profile" class="profile"></div><div class="footnote">Bar counts by price range, last 100 input bars. No exchange volume feed.</div>
+  </article>
+</section>
+<section class="lower">
+  <article class="panel performance"><div class="label"><i class="dot cyan"></i> PAPER PERFORMANCE</div><h2>Account overview</h2>
+    <div class="stat"><span>Realized P/L</span><b id="realized">0.00 pts</b></div>
+    <div class="stat"><span>Drawdown</span><b id="drawdown">0.00 pts</b></div>
+    <div class="stat"><span>Position</span><b id="position">Flat</b></div>
+    <div class="stat"><span>Closed trades</span><b id="count">0</b></div>
+    <canvas id="equityChart" class="equity-chart" aria-label="Paper equity curve"></canvas>
+  </article>
+  <article class="panel ledger"><div class="panel-head"><div><div class="label"><i class="dot purple"></i> EXECUTION LOG</div><h2>Paper fills</h2></div><button id="export">Export CSV</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Time (UTC)</th><th>Action</th><th>Price</th><th>Reason</th></tr></thead><tbody id="fills"></tbody></table></div>
+    <p id="noFills" class="muted">No simulated fills yet. Start the bot to advance the replay.</p>
+  </article>
+  <article class="panel bias"><div class="label"><i class="dot red"></i> MULTI-TIMEFRAME</div><h2>Trend bias</h2><div id="biasRows"></div><div class="footnote">8 / 21 bar averages on each chart timeframe.</div></article>
+</section>
+<details class="panel settings"><summary>Bot settings &amp; data</summary>
+  <p class="muted">Changing settings resets the current replay. Values are research defaults.</p>
+  <div class="settings-grid">
+    <label>Entry score<input id="entry" type="number" min="0" max="1" step=".01" value=".58"></label>
+    <label>Exit score<input id="exit" type="number" min="0" max="1" step=".01" value=".48"></label>
+    <label>Cost per side (pts)<input id="cost" type="number" min="0" step=".01" value=".25"></label>
+    <label>Trade loss limit (pts)<input id="loss" type="number" min=".01" step=".5" value="10"></label>
+    <label>Drawdown limit (pts)<input id="ddLimit" type="number" min=".01" step=".5" value="25"></label>
+  </div><button id="apply">Apply &amp; reset</button> <button id="demo">Load synthetic demo</button>
+  <p class="footnote">CSV requires timestamp or date and close. Optional open, high and low columns supply candle ranges. Rows must be chronological.</p>
+</details>
+<footer>Paper simulation only · No live orders · No Rithmic feed connected · Results do not establish profitability.</footer>
+</main>
+</body></html>

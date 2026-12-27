@@ -1,5 +1,32 @@
 # AI Trading Lab
 
+## MNQ Command Center
+
+A separate, local-only intraday paper simulator is available in `dashboard/`. It runs an autonomous walk-forward logistic model on replayed bars, with next-bar simulated fills, a rolling Brier validation gate, position loss and drawdown limits, and a manual flatten control. The model score is uncalibrated and does not establish a trading edge.
+
+### Open the dashboard
+
+Open `dashboard/index.html` in a modern browser. To create a single portable HTML file, run:
+
+```bash
+python build_mnq_desk.py mnq-command-center.html
+```
+
+Open the generated file in your browser. On Windows, a desktop shortcut can point to that file. The TradeSea button opens its website separately.
+
+The initial data is synthetic. Select **Import CSV** for a local replay with columns `timestamp,open,high,low,close` in chronological order. `date` is also accepted in place of `timestamp`, and `close` alone can be used for simplified bars. Use timezone-qualified ISO timestamps for intraday data. Press **Start bot** to advance the replay. **Stop & flatten** closes any simulated position. Export the paper fills as CSV from the dashboard.
+
+Prices and results are expressed in index points. The cost setting is points per side. Stops are evaluated at bar closes, so losses can exceed the configured limit. The simulator is long/flat only and does not submit broker orders. It has no live market feed, TradeSea API, or Rithmic connection. A supported, authorized market-data and paper-order integration would be needed for live paper execution.
+
+### Test the dashboard
+
+```bash
+node --test tests/dashboard.test.cjs
+```
+
+GitHub Actions also runs these tests and builds the portable HTML. The existing daily Python research workflow remains separate.
+
+
 A small, dependency-free Python project for experimenting with a walk-forward logistic-regression strategy on historical daily prices. It runs offline on a CSV and reports a long/flat paper backtest; it does not connect to a broker or place orders.
 
 > **Research software only.** This is not financial advice, a promise of returns, or a production trading system. Backtests can be misleading and omit important market effects. Use only data you have permission to use, and do not risk real money based on these results.
