@@ -60,7 +60,7 @@ class SignalMonitor{
       !this.connected?(this.error?'DISCONNECTED':'WAITING FOR INPUT'):stale?'STALE':'EXTERNAL INPUT';
     const usable=!this.bot.stopped&&this.connected&&!stale&&!paused;
     const signal=usable?this.decision():'WAIT';
-    return {mode:this.mode,status,signal,bar:b,score:this.bot.score,gate:this.bot.gate(),
+    return {app:'MNQ paper signal feed',mode:this.mode,status,signal,bar:b,score:this.bot.score,gate:this.bot.gate(),
       position:this.bot.account.entry?'long':'flat',realizedPoints:this.bot.account.realized,
       drawdownPoints:this.bot.account.drawdown,reason:this.error||this.decisionReason(signal),
       signals:this.signals.slice(-40),fills:this.bot.account.events.slice(-40),
