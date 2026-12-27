@@ -37,9 +37,9 @@ def read_tables(source):
             if not names:
                 raise ValueError("ZIP has no futures_1min Parquet files")
             for name in names:
-                yield parquet.read_table(io.BytesIO(archive.read(name)), columns=COLUMNS)
+                yield parquet.ParquetFile(io.BytesIO(archive.read(name))).read(columns=COLUMNS, use_threads=False)
     else:
-        yield parquet.read_table(source, columns=COLUMNS)
+        yield parquet.ParquetFile(source).read(columns=COLUMNS, use_threads=False)
 
 
 def mnq_rows(source):
