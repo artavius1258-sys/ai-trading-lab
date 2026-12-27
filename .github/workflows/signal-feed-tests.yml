@@ -6,6 +6,7 @@ on:
       - 'live_paper_dashboard.cjs'
       - 'live/**'
       - 'tests/signal_monitor.test.cjs'
+      - 'tests/signal_feed_security.test.cjs'
       - 'dashboard/engine.js'
       - 'stream_paper.cjs'
       - '.github/workflows/signal-feed-tests.yml'
@@ -15,6 +16,7 @@ on:
       - 'live_paper_dashboard.cjs'
       - 'live/**'
       - 'tests/signal_monitor.test.cjs'
+      - 'tests/signal_feed_security.test.cjs'
       - 'dashboard/engine.js'
       - 'stream_paper.cjs'
       - '.github/workflows/signal-feed-tests.yml'
@@ -26,4 +28,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/signal_monitor.test.cjs
+      - run: node --test tests/signal_monitor.test.cjs tests/signal_feed_security.test.cjs

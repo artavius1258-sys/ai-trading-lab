@@ -11,7 +11,7 @@ node live_paper_dashboard.cjs --input path/to/incoming.jsonl --history path/to/h
 
 The first command runs a clearly labeled historical replay. The second tails new JSON lines appended to an authorized local input file. Existing lines are skipped on startup. An alternative is `--stdin` for a process that writes completed bars to standard output. Each line must contain `time` as a timezone-qualified ISO bar-open timestamp and numeric `open`, `high`, `low`, `close`. Live input must be a completed one-minute bar no more than three minutes old. A missing minute clears pending decisions and restarts validation. The optional history CSV warms up the model without trading.
 
-The server opens at http://127.0.0.1:8765/ by default. Use `--port` to choose another port. The `--open` option opens a browser on Windows. This feature does not supply a market-data provider. Keep licensed data private and obtain an authorized feed before expecting live signals.
+The server opens at http://127.0.0.1:8766/ by default. Use `--port` to choose another port. The `--open` option opens a browser on Windows. This feature does not supply a market-data provider. Keep licensed data private and obtain an authorized feed before expecting live signals.
 
 
 ## FirstRate Data historical MNQ replay

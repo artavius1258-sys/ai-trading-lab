@@ -10,7 +10,7 @@ const {parseCSV}=require('./dashboard/engine.js');
 const {SignalMonitor}=require('./signal_monitor.cjs');
 
 function parseArgs(args){
-  const opts={port:8765,open:false};
+  const opts={port:8766,open:false};
   for(let i=0;i<args.length;i++){
     const k=args[i];
     if(k==='--open'||k==='--stdin')opts[k.slice(2)]=true;
@@ -24,6 +24,12 @@ function parseArgs(args){
   if([!!opts.input,!!opts.stdin,!!opts.replay].filter(Boolean).length>1)throw Error('Choose one input mode');
   if(opts.history&&opts.replay)throw Error('Replay supplies its own history');
   return opts;
+}
+// Refuse other host names and requests sent by other websites.
+function isLocal(headers,port){
+  const hosts=['127.0.0.1:'+port,'localhost:'+port];
+  return hosts.includes(headers.host)&&
+    (headers.origin===undefined||hosts.some(h=>headers.origin==='http://'+h));
 }
 function readBars(file){return parseCSV(fs.readFileSync(file,'utf8'));}
 function start(opts){
@@ -61,6 +67,9 @@ function start(opts){
     '/live.js':['live/live.js','text/javascript; charset=utf-8'],
     '/live.css':['live/live.css','text/css; charset=utf-8']};
   const server=http.createServer((req,res)=>{
+    if(!isLocal(req.headers,server.address().port)){
+      res.writeHead(403);res.end('Only local requests are allowed');return;
+    }
     const url=new URL(req.url,'http://127.0.0.1');
     if(req.method==='GET'&&url.pathname==='/api/events'){
       res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache','Connection':'keep-alive'});
@@ -144,4 +153,4 @@ if(require.main===module){
     app.server.on('error',e=>{console.error(e.message);app.close();process.exitCode=1;});
   }catch(e){console.error(e.message);process.exitCode=1;}
 }
-module.exports={parseArgs,start};
+module.exports={parseArgs,start,isLocal};
