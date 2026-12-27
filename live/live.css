@@ -1,0 +1,17 @@
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#080f1c;color:#dce9f6}
+*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:24px}
+header,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,42px)}h2{font-size:18px}
+small{color:#8ea9c1;letter-spacing:.12em;font-size:11px;font-weight:700}
+.badge{border:1px solid #33485d;border-radius:20px;padding:7px 12px;font-size:12px;color:#9ed6ea}
+.hero,.panel,.stats article{background:#101d2e;border:1px solid #263b50;border-radius:14px;padding:18px}
+.hero{margin:18px 0;border-left:5px solid #70869c}.hero.buy{border-left-color:#36d9a1}.hero.sell{border-left-color:#ff7187}
+.hero strong{display:block;font-size:clamp(42px,8vw,82px);line-height:1.2;color:#a9bdcd}
+.hero.buy strong{color:#36d9a1}.hero.sell strong{color:#ff7187}.hero p{margin-top:6px}
+.muted,footer{color:#91a7bb;font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stats b{display:block;margin-top:6px;font-size:22px}.panel{margin-top:12px}
+canvas{width:100%;height:210px;display:block;margin-top:10px}
+button{background:#192e43;color:#dce9f6;border:1px solid #38536c;border-radius:8px;padding:8px 11px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}table{width:100%;border-collapse:collapse;margin-top:12px;text-align:left}
+th,td{padding:8px;border-bottom:1px solid #263b50}th{color:#91a7bb;font-size:12px}
+footer{margin:16px 0}@media(max-width:650px){main{padding:12px}.stats{grid-template-columns:repeat(2,1fr)}}

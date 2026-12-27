@@ -1,5 +1,19 @@
 # AI Trading Lab
 
+## On-screen paper signal feed
+
+The local signal screen displays BUY, SELL, HOLD or WAIT for the existing long/flat paper model. BUY and SELL refer to simulated next-bar actions. No broker orders are sent. A fresh timestamp alone does not verify a data source. Without incoming completed one-minute bars, the screen stays at WAIT.
+
+```bash
+node live_paper_dashboard.cjs --replay path/to/history.csv --open
+node live_paper_dashboard.cjs --input path/to/incoming.jsonl --history path/to/history.csv --open
+```
+
+The first command runs a clearly labeled historical replay. The second tails new JSON lines appended to an authorized local input file. Existing lines are skipped on startup. An alternative is `--stdin` for a process that writes completed bars to standard output. Each line must contain `time` as a timezone-qualified ISO bar-open timestamp and numeric `open`, `high`, `low`, `close`. Live input must be a completed one-minute bar no more than three minutes old. A missing minute clears pending decisions and restarts validation. The optional history CSV warms up the model without trading.
+
+The server opens at http://127.0.0.1:8766/ by default. Use `--port` to choose another port. The `--open` option opens a browser on Windows. This feature does not supply a market-data provider. Keep licensed data private and obtain an authorized feed before expecting live signals.
+
+
 ## FirstRate Data historical MNQ replay
 
 FirstRate Data offers a publicly downloadable MNQ sample. It is historical, with no live quote or order connection. The continuous series is unadjusted and may jump at contract rolls. See the [sample page](https://firstratedata.com/i/futures/MNQ) and [license](https://firstratedata.com/about/license). Keep raw data and converted CSVs private.
