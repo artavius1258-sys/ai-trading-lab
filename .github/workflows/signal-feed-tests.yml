@@ -1,0 +1,29 @@
+name: Signal feed tests
+on:
+  pull_request:
+    paths:
+      - 'signal_monitor.cjs'
+      - 'live_paper_dashboard.cjs'
+      - 'live/**'
+      - 'tests/signal_monitor.test.cjs'
+      - 'dashboard/engine.js'
+      - 'stream_paper.cjs'
+      - '.github/workflows/signal-feed-tests.yml'
+  push:
+    paths:
+      - 'signal_monitor.cjs'
+      - 'live_paper_dashboard.cjs'
+      - 'live/**'
+      - 'tests/signal_monitor.test.cjs'
+      - 'dashboard/engine.js'
+      - 'stream_paper.cjs'
+      - '.github/workflows/signal-feed-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/signal_monitor.test.cjs
