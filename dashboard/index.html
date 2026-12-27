@@ -6,6 +6,7 @@
 <title>MNQ Command Center</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="engine.js"></script>
+<script defer src="research.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -54,6 +55,15 @@
   </article>
   <article class="panel bias"><div class="label"><i class="dot red"></i> MULTI-TIMEFRAME</div><h2>Trend bias</h2><div id="biasRows"></div><div class="footnote">8 / 21 bar averages on each chart timeframe.</div></article>
 </section>
+<details class="panel settings">
+  <summary>TradingAgents research notes</summary>
+  <p class="muted">Import a Markdown report exported from TradingAgents. Notes are for review only and do not change the bot's signals or orders.</p>
+  <label class="button" for="researchFile">Import research report</label>
+  <input id="researchFile" type="file" accept=".md,.markdown,text/markdown,text/plain" hidden>
+  <button id="clearResearch" disabled>Clear report</button>
+  <p id="researchStatus" class="footnote" role="status">No report loaded.</p>
+  <pre id="researchBody" class="research-body" hidden></pre>
+</details>
 <details class="panel settings"><summary>Bot settings &amp; data</summary>
   <p class="muted">Changing settings resets the current replay. Values are research defaults.</p>
   <div class="settings-grid">

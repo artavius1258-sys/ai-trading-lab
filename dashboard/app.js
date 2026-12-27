@@ -147,6 +147,21 @@
     $('pause').disabled=state!=='running';$('stop').disabled=bot.stopped;
     $('export').disabled=!s.events.length;
   }
+  $('researchFile').addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{
+      if(f.size>800000)throw Error('Report file is too large');
+      const report=MNQResearch.parseReport(await f.text(),f.name);
+      $('researchBody').textContent=report.body;$('researchBody').hidden=false;
+      $('researchStatus').textContent=report.title+' · '+report.filename+' · imported '+new Date().toLocaleString();
+      $('clearResearch').disabled=false;
+    }catch(err){$('researchStatus').textContent='Import failed · '+err.message;}
+    finally{e.target.value='';}
+  });
+  $('clearResearch').addEventListener('click',()=>{
+    $('researchBody').textContent='';$('researchBody').hidden=true;
+    $('researchStatus').textContent='No report loaded.';$('clearResearch').disabled=true;
+  });
   $('start').addEventListener('click',start);
   $('pause').addEventListener('click',()=>{pause();message('Paused. Resume continues from the current bar.');render();});
   $('stop').addEventListener('click',()=>{pause();bot.stop('Manual stop');state='stopped';message('Stopped and flattened the paper position. Reset to restart.');render();});

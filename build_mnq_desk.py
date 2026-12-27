@@ -12,7 +12,7 @@ def main():
     css = (root / "style.css").read_text(encoding="utf-8")
     html = html.replace('<link rel="stylesheet" href="style.css">', "<style>\n" + css + "\n</style>")
     scripts = []
-    for name in ("engine.js", "app.js"):
+    for name in ("engine.js", "research.js", "app.js"):
         html = html.replace(f'<script defer src="{name}"></script>', "")
         source = (root / name).read_text(encoding="utf-8").replace("</script", "<\\/script")
         scripts.append("<script>\n" + source + "\n</script>")

@@ -21,3 +21,5 @@ canvas{display:block;width:100%}.price-chart{height:270px}.equity-chart{height:7
 footer{font-size:11px;color:var(--muted);margin-top:16px}.positive-text{color:var(--green)}.negative-text{color:var(--red)}
 @media(max-width:1050px){.chart-panel{grid-column:span 8}.reasoning{grid-column:span 4}.distribution{grid-column:span 4}.performance{grid-column:span 4}.ledger{grid-column:span 4}.bias{grid-column:span 4}}
 @media(max-width:700px){main{padding:12px}.summary .panel,.chart-panel,.reasoning,.distribution,.performance,.ledger,.bias{grid-column:span 12}.price-chart{height:230px}.summary .panel{min-height:auto}.header-actions{flex-wrap:wrap}}
+
+.research-body{white-space:pre-wrap;overflow-wrap:anywhere;max-height:28rem;overflow:auto;font:inherit;line-height:1.5;color:var(--text,#d5e3f1)}

@@ -1,5 +1,12 @@
 # AI Trading Lab
 
+## TradingAgents research notes
+
+The dashboard can display a local Markdown report exported by TradingAgents. In TradingAgents, use `/export md` to save a report. In the dashboard, open **TradingAgents research notes** and select **Import research report**.
+
+The report and its source references stay in the browser session. Importing a report does not change model scores, risk limits, or paper fills. Reports are cleared when the page reloads. The separate TradingAgents application may require a model provider and data access; this integration does not connect or pay for either.
+
+
 ## Free historical MNQ replay with MarketParquet
 
 MarketParquet offers a free intraday sample and end-of-day data without a credit card. This is historical data, not a live feed. The free intraday sample covers one week. See https://marketparquet.com/pricing and https://marketparquet.com/license.
