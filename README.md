@@ -1,5 +1,24 @@
 # AI Trading Lab
 
+## Streaming paper runner
+
+The local runner accepts one completed OHLC bar per line as JSON. It emits JSON lines containing paper fills, model state and a final stopped event. It never sends orders to a broker.
+
+```bash
+node stream_paper.cjs < bars.jsonl
+```
+
+Example input line:
+
+```json
+{"time":"2026-01-05T14:30:00Z","open":20000,"high":20002,"low":19999,"close":20001}
+```
+
+Use strictly increasing timezone-qualified timestamps and positive OHLC prices. The runner stops and flattens its simulated position when input closes, becomes invalid, or a risk limit is reached. A session is limited to 100,000 bars. A separately authorized data adapter is required to supply live completed bars. No Rithmic or TradeSea connection is included.
+
+Run `node --test tests/stream_paper.test.cjs` to test the runner.
+
+
 ## MNQ Command Center
 
 A separate, local-only intraday paper simulator is available in `dashboard/`. It runs an autonomous walk-forward logistic model on replayed bars, with next-bar simulated fills, a rolling Brier validation gate, position loss and drawdown limits, and a manual flatten control. The model score is uncalibrated and does not establish a trading edge.
