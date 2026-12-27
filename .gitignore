@@ -5,3 +5,4 @@ __pycache__/
 data/market/
 data/paper/
 STOP
+bars.jsonl

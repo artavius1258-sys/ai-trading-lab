@@ -14,6 +14,17 @@ The first command runs a clearly labeled historical replay. The second tails new
 The server opens at http://127.0.0.1:8766/ by default. Use `--port` to choose another port. The `--open` option opens a browser on Windows. This feature does not supply a market-data provider. Keep licensed data private and obtain an authorized feed before expecting live signals.
 
 
+## Excel price reader (untested)
+
+`excel_bridge.ps1` reads a live MNQ last price from an open Excel cell and writes one-minute bars to `bars.jsonl`. It sends no orders. Start the feed first, then the reader, both from the project folder:
+
+```bash
+node live_paper_dashboard.cjs --input bars.jsonl --open
+powershell -ExecutionPolicy Bypass -File .\excel_bridge.ps1 -Cell B2
+```
+
+Confirm your data provider and Lucid allow this use. Keep `bars.jsonl` private.
+
 ## FirstRate Data historical MNQ replay
 
 FirstRate Data offers a publicly downloadable MNQ sample. It is historical, with no live quote or order connection. The continuous series is unadjusted and may jump at contract rolls. See the [sample page](https://firstratedata.com/i/futures/MNQ) and [license](https://firstratedata.com/about/license). Keep raw data and converted CSVs private.
