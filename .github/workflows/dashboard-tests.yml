@@ -5,12 +5,16 @@ on:
       - 'dashboard/**'
       - 'tests/dashboard.test.cjs'
       - 'build_mnq_desk.py'
+      - 'stream_paper.cjs'
+      - 'tests/stream_paper.test.cjs'
       - '.github/workflows/dashboard-tests.yml'
   pull_request:
     paths:
       - 'dashboard/**'
       - 'tests/dashboard.test.cjs'
       - 'build_mnq_desk.py'
+      - 'stream_paper.cjs'
+      - 'tests/stream_paper.test.cjs'
       - '.github/workflows/dashboard-tests.yml'
 jobs:
   test:
@@ -20,5 +24,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/dashboard.test.cjs
+      - run: node --test tests/dashboard.test.cjs tests/stream_paper.test.cjs
       - run: python3 build_mnq_desk.py /tmp/mnq-command-center.html
