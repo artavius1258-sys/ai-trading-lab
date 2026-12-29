@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-28",
+  "training_examples": 389,
+  "test_examples": 99,
+  "brier": 0.2596624987609402,
+  "baseline_brier": 0.2574352775646713,
+  "net_return": -0.11025831911145123,
+  "buy_hold_return": -0.03449099135398648,
+  "max_drawdown": 0.14389022786894695,
+  "entry_allowed": false
+}
