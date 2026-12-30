@@ -1,3 +1,4 @@
 date,action,previous_position,position,probability,close,reason
 2026-12-28,HOLD_FLAT,0,0,0.567139,738.5800,holdout entry gate did not pass
 2026-12-29,HOLD_FLAT,0,0,0.562432,736.2700,holdout entry gate did not pass
+2026-12-30,HOLD_FLAT,0,0,0.563523,729.6100,holdout entry gate did not pass
